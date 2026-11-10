@@ -252,7 +252,10 @@ python do_merge_techpack_dtbos () {
 
     # Merge all dtbs into single dtb.img to pass to mkbootimg utility
     dtbimg = dtbodir + "/" + "dtb.img"
-    with open(dtbimg, 'ab') as fout:
+    # This is a complete derived payload, not an incremental archive. Do not
+    # retain an older prefix if the task body is run with reused deploy
+    # staging or without BitBake's normal cleandirs processing.
+    with open(dtbimg, 'wb') as fout:
         for f in os.listdir(dtbodir):
             if f.endswith('.dtb'):
                 with open(os.path.join(dtbodir, f), 'rb') as fin:
