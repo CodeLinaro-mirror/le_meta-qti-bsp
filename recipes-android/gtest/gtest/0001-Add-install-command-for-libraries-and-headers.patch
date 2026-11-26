@@ -3,6 +3,8 @@ From: Frederico Cadete <frederico.cadete@awtce.be>
 Date: Tue, 21 Jun 2016 10:55:38 +0200
 Subject: [PATCH 1/2] Add install command for libraries and headers
 
+Upstream-Status: Inappropriate [OE build integration]
+
 Signed-off-by: Frederico Cadete <frederico.cadete@awtce.be>
 ---
  CMakeLists.txt | 8 ++++++++

@@ -2,7 +2,7 @@ DESCRIPTION = "Google's framework for writing C++ tests"
 HOMEPAGE = "http://code.google.com/p/googletest/"
 SECTION = "libs"
 LICENSE = "BSD-3-Clause"
-LIC_FILES_CHKSUM = "file://${WORKDIR}/git/LICENSE;md5=cbbd27594afd089daa160d3a16dd515a"
+LIC_FILES_CHKSUM = "file://${S}/LICENSE;md5=cbbd27594afd089daa160d3a16dd515a"
 
 SRC_URI = "\
     ${CLO_LA_GIT}/platform/external/chromium_org/testing/gtest;protocol=https;branch=caf_migration/LA.AF.1.1.1 \
@@ -11,11 +11,9 @@ SRC_URI = "\
 "
 SRCREV = "93b4e4a7fb335fdccc24d18bfb284e0828d2596d"
 
-S = "${UNPACKDIR}/git"
-
 inherit lib_package cmake
 
-EXTRA_OECMAKE = "-DBUILD_SHARED_LIBS=ON"
+EXTRA_OECMAKE = "-DBUILD_SHARED_LIBS=ON -DCMAKE_POLICY_VERSION_MINIMUM=3.5"
 
 BBCLASSEXTEND = "native nativesdk"
 

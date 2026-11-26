@@ -4,6 +4,8 @@ Date: Tue, 7 Oct 2014 15:37:10 -0300
 Subject: [PATCH 2/2] CMakeLists, gtest.pc.in: Add pkg-config support to gtest
  1.7.0
 
+Upstream-Status: Inappropriate [OE build integration]
+
 Signed-off-by: Rodrigo Caimi <caimi@datacom.ind.br>
 ---
  CMakeLists.txt | 6 ++++++
