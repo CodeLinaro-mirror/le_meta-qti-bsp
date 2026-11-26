@@ -261,3 +261,7 @@ python do_merge_techpack_dtbos () {
 do_merge_techpack_dtbos[nostamp] = "1"
 do_merge_techpack_dtbos[cleandirs] = "${DEPLOY_DIR_IMAGE}/DTOverlays"
 do_merge_techpack_dtbos[depends] += " merge-dtbs-gki-native:do_populate_sysroot virtual/kernel:do_deploy cameradtb:do_deploy"
+# Overlay recipes whose do_deploy must run before the merge; set per machine
+TECHPACK_DTBO_DEPENDS ?= ""
+TECHPACK_DTBO_DEPENDS:kalama = "audiodevicetree:do_deploy dsp-devicetree:do_deploy"
+do_merge_techpack_dtbos[depends] += "${TECHPACK_DTBO_DEPENDS}"
