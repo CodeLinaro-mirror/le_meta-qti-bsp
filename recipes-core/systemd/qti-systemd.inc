@@ -14,6 +14,7 @@ SRC_URI += "file://set-mhi-nodes.rules"
 SRC_URI += "file://99-gpiochardev.rules"
 SRC_URI += "file://kmem.rules"
 SRC_URI += "file://mmc-rpmb.rules"
+SRC_URI += "${@'file://60-mmc-sd-perms.rules' if d.getVar('BASEMACHINE') == 'echo' else ''}"
 SRC_URI += "${@bb.utils.contains('DISTRO_FEATURES', 'dm-verity', ' \
     file://10-dm.rules \
     file://11-dm-lvm.rules \
@@ -130,6 +131,9 @@ do_install:append () {
    install -m 0644 ${WORKDIR}/99-gpiochardev.rules -D ${D}${sysconfdir}/udev/rules.d/99-gpiochardev.rules
    install -m 0644 ${WORKDIR}/kmem.rules -D ${D}${sysconfdir}/udev/rules.d/kmem.rules
    install -m 0644 ${WORKDIR}/mmc-rpmb.rules -D ${D}${sysconfdir}/udev/rules.d/mmc-rpmb.rules
+   if [ "${BASEMACHINE}" = "echo" ]; then
+       install -m 0644 ${WORKDIR}/60-mmc-sd-perms.rules -D ${D}${sysconfdir}/udev/rules.d/60-mmc-sd-perms.rules
+   fi
 
    # In RDK-B lvm2 dm-rules are removed, for dm-verity enablement we need below dm-rules.
    if ${@bb.utils.contains('DISTRO_FEATURES', 'dm-verity', 'true', 'false', d)}; then
