@@ -2,7 +2,7 @@ DESCRIPTION = "Clang based toolchain to compile QTI kernel"
 LICENSE = "Apache-2.0 & MIT & NCSA"
 LIC_FILES_CHKSUM = "file://NOTICE;md5=eeec5cfa0edfb54bfdba757236c7b531"
 
-PROVIDES = "virtual/kernel-toolchain-native"
+PROVIDES:append:class-native = " virtual/kernel-toolchain-native"
 
 KERNEL_VERSION = "${@d.getVar('VM_KERNEL_VERSION')}"
 

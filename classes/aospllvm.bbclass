@@ -6,6 +6,14 @@ CC:toolchain-aospllvm  = "${KERNEL_TOOLCHAIN_BIN}/clang -target ${TARGET_SYS} ${
 CXX:toolchain-aospllvm = "${KERNEL_TOOLCHAIN_BIN}/clang++ -target ${TARGET_SYS} ${HOST_CC_ARCH}${TOOLCHAIN_OPTIONS}"
 CPP:toolchain-aospllvm = "${KERNEL_TOOLCHAIN_BIN}/clang -target ${TARGET_SYS} -E ${TOOLCHAIN_OPTIONS} ${HOST_CC_ARCH}"
 CCLD:toolchain-aospllvm = "${KERNEL_TOOLCHAIN_BIN}/clang ${HOST_CC_ARCH}${TOOLCHAIN_OPTIONS}"
+AR:toolchain-aospllvm = "${KERNEL_TOOLCHAIN_BIN}/llvm-ar"
+RANLIB:toolchain-aospllvm = "${KERNEL_TOOLCHAIN_BIN}/llvm-ranlib"
+STRIP:toolchain-aospllvm = "${KERNEL_TOOLCHAIN_BIN}/llvm-strip"
+OBJCOPY:toolchain-aospllvm = "${KERNEL_TOOLCHAIN_BIN}/llvm-objcopy"
+OBJDUMP:toolchain-aospllvm = "${KERNEL_TOOLCHAIN_BIN}/llvm-objdump"
+STRINGS:toolchain-aospllvm = "${KERNEL_TOOLCHAIN_BIN}/llvm-strings"
+NM:toolchain-aospllvm = "${KERNEL_TOOLCHAIN_BIN}/llvm-nm"
+READELF:toolchain-aospllvm = "${KERNEL_TOOLCHAIN_BIN}/llvm-readelf"
 
 # For cmake
 OECMAKE_C_COMPILER:toolchain-aospllvm   = "${KERNEL_TOOLCHAIN_BIN}/clang"
