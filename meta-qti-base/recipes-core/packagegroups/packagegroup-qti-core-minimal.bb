@@ -31,4 +31,5 @@ RDEPENDS:${PN} += "\
     ${@bb.utils.contains('MACHINE_FEATURES', 'qti-hypervisor', '', bb.utils.contains_any('PREFERRED_PROVIDER_virtual/kernel', 'linux-ark linux-qcom-custom linux-qcom-custom-rt', 'irqbalance', '', d), d)} \
     ${@bb.utils.contains("MACHINE_FEATURES", "qti-umd", "early-service-infra power-utils notify-aop", "", d)} \
     "
+RDEPENDS:${PN}:append:sa7255 = " psail-mon"
 RDEPENDS:${PN}:append:monaco = " reboot-daemon"
