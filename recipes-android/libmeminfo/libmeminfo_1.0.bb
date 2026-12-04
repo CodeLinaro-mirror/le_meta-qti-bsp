@@ -9,7 +9,7 @@ ${LICENSE};md5=89aea4e17d99a7cacdbeed46a0096b10"
 FILESPATH =+ "${WORKSPACE}/system/memory:"
 SRC_URI   = "file://libmeminfo"
 
-S = "${WORKDIR}/libmeminfo"
+S = "${UNPACKDIR}/libmeminfo"
 DEPENDS += "linux-msm-headers libbase libion libprocinfo gtest libprocinfo"
 
 EXTRA_OECONF:append = " \
