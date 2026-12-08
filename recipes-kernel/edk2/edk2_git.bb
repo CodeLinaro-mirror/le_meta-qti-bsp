@@ -20,6 +20,7 @@ S         =  "${WORKDIR}/edk2"
 INSANE_SKIP:${PN} = "arch"
 
 VBLE = "${@bb.utils.contains('DISTRO_FEATURES', 'qti-vble','1', '0', d)}"
+VBLE_MILESTONE = "${@bb.utils.contains('DISTRO_FEATURES', 'qti-vble-milestone', '1', '0', d)}"
 
 AVB = "${@bb.utils.contains('MACHINE_FEATURES', 'qti-avb','1', '0', d)}"
 
@@ -49,6 +50,7 @@ EXTRA_OEMAKE = " \
     'ENABLE_DM_MOD_FOR_KERNEL5_4=${DM_MOD_FOR_KERNEL5_4}'\
     'VERIFIED_BOOT_ENABLED=${AVB}' \
     'VERIFIED_BOOT_LE=${VBLE}' \
+    'SEND_MILESTONE_CALL_LE=${VBLE_MILESTONE}' \
     'VERITY_LE=${VERITY_ENABLED}' \
     'VERITY_USE_DM_MOD_CREATE=${VERITY_USE_DM_MOD_CREATE}' \
     'EDK_TOOLS_PATH=${S}/BaseTools' \
@@ -65,7 +67,15 @@ NAND_SQUASHFS_SUPPORT = "${@bb.utils.contains('DISTRO_FEATURES', 'nand-squashfs'
 EXTRA_OEMAKE:append = " 'NAND_SQUASHFS_SUPPORT=${NAND_SQUASHFS_SUPPORT}'"
 EXTRA_OEMAKE:append:qti-distro-base-user = " 'VERITY_LE_USE_EXT4_GLUEBI=1'"
 
-EXTRA_OEMAKE:append:seraph = " 'APPEND_RAM_PARTITIONS_TO_MEM_NODE=1' 'PVMFW_ENABLED=1'"
+EXTRA_OEMAKE:append:seraph = " \
+    'APPEND_RAM_PARTITIONS_TO_MEM_NODE=1' \
+    'PVMFW_ENABLED=1' \
+    'HIBERNATION_SUPPORT_NO_AES=1' \
+    'HIBERNATION_SUPPORT_AES=1' \
+    'NUM_CORES_DEVICE=5' \
+    'NUM_SILVER_CORES_DEVICE=2' \
+    'HIBERNATION_PARTITION_NAME="swap"' \
+"
 
 do_compile () {
     export BUILD_CC="clang"
