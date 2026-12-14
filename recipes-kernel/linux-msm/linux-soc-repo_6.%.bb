@@ -3,7 +3,7 @@ inherit kernel
 DESCRIPTION = "CAF Linux Kernel"
 LICENSE = "GPLv2.0-with-linux-syscall-note"
 
-COMPATIBLE_MACHINE = "trustedvm-v6|trustedvm-v5|trustedvm-v4|vienna|alor|pebble"
+COMPATIBLE_MACHINE = "trustedvm-v6|trustedvm-v5|trustedvm-v4|vienna|alor|pebble|lianhua"
 
 FILESEXTRAPATHS:prepend := "${WORKSPACE}:"
 FILESEXTRAPATHS:prepend := "${WORKSPACE}:${KERNEL_PREBUILT_PATH}:"
@@ -17,6 +17,7 @@ S = "${WORKDIR}/kernel-${PREFERRED_VERSION_linux-msm}/kernel_platform/soc-repo"
 S:vienna = "${WORKDIR}/kernel-${PREFERRED_VERSION_linux-msm}/kernel_platform/common"
 S:alor = "${WORKDIR}/kernel-${PREFERRED_VERSION_linux-msm}/kernel_platform/common"
 S:pebble = "${WORKDIR}/kernel-${PREFERRED_VERSION_linux-msm}/kernel_platform/common"
+S:lianhua = "${WORKDIR}/kernel-${PREFERRED_VERSION_linux-msm}/kernel_platform/common"
 PR = "r0"
 DEPENDS += "virtual/kernel-toolchain-native virtual/dtc-native ${@bb.utils.contains('DDK_BUILD', 'true','', 'rsync-native', d)} mod-signing-keys"
 
@@ -90,6 +91,9 @@ do_prebuilt_shared_workdir() {
     mkdir -p $kerneldir/include/config
     mkdir -p $kerneldir/scripts
     mkdir -p $kerneldir/include/generated
+    if [ -e "${B}/include/generated/utsrelease.h" ]; then
+        install -m 0644 ${B}/include/generated/utsrelease.h $kerneldir/include/generated/utsrelease.h
+    fi
     if [ -e "${B}/scripts/module.lds" ]; then
         install -m 0644 ${B}/scripts/module.lds ${STAGING_KERNEL_BUILDDIR}/scripts/module.lds
     fi

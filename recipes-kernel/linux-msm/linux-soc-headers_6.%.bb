@@ -9,12 +9,29 @@ LIC_FILES_CHKSUM = "file://COPYING;md5=6bc538ed5bd9a7fc9398086aedcd7e46"
 
 PROVIDES = "linux-msm-headers"
 
-COMPATIBLE_MACHINE = "seraph|pebble"
+COMPATIBLE_MACHINE = "seraph|pebble|lianhua"
 
 FILESEXTRAPATHS:prepend := "${WORKSPACE}/kernel-${PREFERRED_VERSION_linux-msm}/kernel_platform/:"
 
 SRC_URI = "file://common \
            file://soc-repo"
+
+SRC_URI:pebble = " \
+        file://common/COPYING \
+        file://common/Makefile \
+        file://common/Kbuild \
+        file://common/Kconfig \
+        file://common/Kconfig.ext \
+        file://common/include/uapi \
+        file://common/include/asm-generic \
+        file://common/arch/arm64/Makefile \
+        file://common/arch/arm64/include \
+        file://common/arch/arm64/kernel/Makefile.syscalls \
+        file://common/arch/arm64/tools/syscall_64.tbl \
+        file://common/arch/arm64/tools/syscall_32.tbl \
+        file://common/scripts \
+        file://soc-repo/include \
+"
 
 S = "${WORKDIR}/common"
 SOC_REPO = "${WORKDIR}/soc-repo"
@@ -23,6 +40,23 @@ DEPENDS += "rsync-native"
 
 do_configure[noexec] = "1"
 do_compile[noexec] = "1"
+
+COMMON_HDR_DEST = "${includedir}/linux-msm/usr/common/include"
+
+do_install:prepend:pebble () {
+    common_objtree=${S}/common-headers
+    rm -rf $common_objtree
+    install -d $common_objtree
+
+    oe_runmake_call -C ${S} ARCH=${ARCH} headers_install O=$common_objtree
+
+    install -d ${D}${COMMON_HDR_DEST}
+    cp -fR $common_objtree/usr/include/. ${D}${COMMON_HDR_DEST}/
+
+    find ${D}${COMMON_HDR_DEST} -name '.*.cmd' -delete
+    find ${D}${COMMON_HDR_DEST} -name '..install.cmd' -delete
+    find ${D}${COMMON_HDR_DEST} -name '.install' -delete
+}
 
 do_install () {
     cp -ardf ${SOC_REPO}/include/* ${S}/include/.
@@ -49,7 +83,7 @@ do_install () {
         cp -fR $headerdir/${includedir}/* $kerneldir/${includedir}
     fi
 
-    if [ "${MACHINE}" = "pebble" ] && [ "${MACHINE_USES_KERNEL_PREBUILTS}" = "False" ]; then
+    if ( [ "${MACHINE}" = "pebble" ] || [ "${MACHINE}" = "lianhua" ] ) && [ "${MACHINE_USES_KERNEL_PREBUILTS}" = "False" ]; then
         install -d ${D}${includedir}/soc-repo
         cp -fR ${SOC_REPO}/include/* ${D}${includedir}/soc-repo/
     fi
