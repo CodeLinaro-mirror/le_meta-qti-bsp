@@ -67,6 +67,10 @@ do_install() {
         install -m 0755 "$symvers" \
             -D ${D}${base_libdir}/modules/${KERNEL_VERSION}/synx-kernel/Module.symvers
     fi
+
+    # Install kernel UAPI header to distinct path for userspace consumption
+    install -Dm0644 ${S}/include/uapi/synx/media/synx.h \
+        ${D}${includedir}/synx-kernel/media/synx.h
 }
 
 do_deploy() {
@@ -82,4 +86,5 @@ FILES:${PN} += "${base_libdir}/modules/*/*.ko"
 FILES:${PN} += "${sysconfdir}/modules-load.d/synx_load.conf"
 FILES:${PN} += "${sysconfdir}/udev/rules.d/synx.rules"
 FILES:${PN}-dev += "${base_libdir}/modules/*/synx-kernel/Module.symvers"
+FILES:${PN}-dev += "${includedir}/synx-kernel/media/synx.h"
 do_rm_work[noexec] = "1"
