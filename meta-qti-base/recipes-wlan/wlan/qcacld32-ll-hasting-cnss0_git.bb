@@ -54,6 +54,7 @@ _WLAN_CFG_OVERRIDE = "\
                       CONFIG_DUP_RX_DESC_WAR=y \
                       CONFIG_WLAN_FEATURE_DP_EVENT_HISTORY=y \
                       CONFIG_DP_TX_TRACKING=y \
+                      CONFIG_SHUTDOWN_WLAN_IN_SYSTEM_SUSPEND=y \
                       "
 
 _WLAN_CFG_OVERRIDE_GVM = "\
@@ -87,6 +88,7 @@ _WLAN_CFG_OVERRIDE_PRODUCT = "\
                         CONFIG_WLAN_SYSFS_MEM_STATS=n \
                         CONFIG_SLUB_DEBUG=n \
                         CONFIG_PERF_DEBUG=n \
+                        CONFIG_SHUTDOWN_WLAN_IN_SYSTEM_SUSPEND=y \
                         "
 
 _WLAN_CFG_NO_SEPARATE_P2P = "CONFIG_WLAN_OPEN_P2P_INTERFACE=n CONFIG_SUPPORT_P2P_BY_ONE_INTF_WLAN=y"

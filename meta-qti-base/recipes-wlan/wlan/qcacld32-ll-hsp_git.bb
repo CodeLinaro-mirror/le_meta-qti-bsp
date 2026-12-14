@@ -57,6 +57,7 @@ _WLAN_CFG_OVERRIDE = "\
                         CONFIG_DP_MULTIPASS_SUPPORT=n \
                         CONFIG_FEATURE_DELAYED_PEER_OBJ_DESTROY=n \
                         CONFIG_FEATURE_WLAN_CH_AVOID_EXT=y \
+                        CONFIG_SHUTDOWN_WLAN_IN_SYSTEM_SUSPEND=y \
                         "
 EXTRA_OEMAKE:append = " WLAN_CFG_OVERRIDE=${_WLAN_CFG_OVERRIDE}"
 
