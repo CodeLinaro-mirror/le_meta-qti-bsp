@@ -13,6 +13,16 @@ do_install:append() {
     install -m 0644 ${WORKDIR}/platform.rules -D ${D}${sysconfdir}/udev/rules.d/platform.rules
 }
 
+do_install:append:qti-distro-camera() {
+    # Prioritize camera heaps once, including when both overrides are present.
+    case ":${MACHINEOVERRIDES}:" in
+        *:sun:*|*:kera:*)
+            sed -i 's/--prioritized-subsystem=module,/--prioritized-subsystem=dma_heap,module,/' \
+                ${D}${systemd_system_unitdir}/systemd-udev-trigger.service
+            ;;
+    esac
+}
+
 do_install:append:mdm9607() {
    #  Mask journaling services by default.
    #  'systemctl unmask' can be used on device to enable them if needed.
