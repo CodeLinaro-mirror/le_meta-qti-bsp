@@ -1,0 +1,1 @@
+ACTION=="add", SUBSYSTEM=="block", KERNEL=="mmcblk[0-9]*p[0-9]*|sd[a-z][0-9]*", OWNER="root", GROUP="system", MODE="0660"
